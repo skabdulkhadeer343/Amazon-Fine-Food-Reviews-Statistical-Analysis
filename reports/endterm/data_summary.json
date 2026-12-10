@@ -1,0 +1,41 @@
+{
+  "split_method": "product-grouped 80/20 split (seed=42, zero product overlap)",
+  "raw_split_rows": {
+    "exploration": 454951,
+    "confirmation": 113222,
+    "total": 568173
+  },
+  "eligible_valid_vote_rows": {
+    "train": 239569,
+    "test": 58726,
+    "total": 298295,
+    "train_fraction": 0.8031277761947065
+  },
+  "unique_products": {
+    "train": 39522,
+    "test": 9794
+  },
+  "features": {
+    "structured_count": 4,
+    "structured_names": [
+      "Score",
+      "ReviewLengthChars",
+      "SummaryLengthChars",
+      "ReviewYear"
+    ],
+    "tfidf_count": 20000,
+    "total_features": 20004,
+    "train_samples_times_features": 4792338276,
+    "three_million_requirement_met": true,
+    "train_nnz": 11398082,
+    "train_density": 0.0023783967957941373
+  },
+  "target_stats": {
+    "name": "HelpfulnessRate = HelpfulnessNumerator / HelpfulnessDenominator",
+    "train_mean": 0.7774456261544537,
+    "train_std": 0.3457106969427258,
+    "test_mean": 0.7754976655583573,
+    "test_std": 0.3482420011528434
+  },
+  "prep_time_seconds": 21.71922537499995
+}

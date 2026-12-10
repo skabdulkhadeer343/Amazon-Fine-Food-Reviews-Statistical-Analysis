@@ -31,6 +31,7 @@ ENV/
 .ipynb_checkpoints/
 
 # Data science caches and generated outputs
+data/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/

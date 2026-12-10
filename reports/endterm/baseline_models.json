@@ -1,0 +1,61 @@
+{
+  "n_train": 239569,
+  "n_test": 58726,
+  "n_features": 20004,
+  "models": [
+    {
+      "name": "Ridge (alpha=20.0, Primary)",
+      "train_time_seconds": 1.1335892080005578,
+      "train_rmse": 0.2949415967592911,
+      "train_r2": 0.2721424036213701,
+      "test_rmse": 0.3036551038529238,
+      "test_r2": 0.23967570009806372,
+      "test_mae": 0.22962559657287576
+    },
+    {
+      "name": "Ridge (alpha=1.0, Midterm)",
+      "train_time_seconds": 4.225477165999109,
+      "train_rmse": 0.27775254185000664,
+      "train_r2": 0.3545086172339805,
+      "test_rmse": 0.299999042277487,
+      "test_r2": 0.2578743591974527,
+      "test_mae": 0.22454073487826967
+    },
+    {
+      "name": "SGDRegressor (L2, Full)",
+      "train_time_seconds": 1.1568902499984688,
+      "train_rmse": 0.30949513980516175,
+      "train_r2": 0.19853966878892781,
+      "test_rmse": 0.3135186653348381,
+      "test_r2": 0.1894785667763027,
+      "test_mae": 0.23827984063629473
+    },
+    {
+      "name": "LinearSVR (C=0.1, Full)",
+      "train_time_seconds": 19.51397491699936,
+      "train_rmse": 0.3120026141653402,
+      "train_r2": 0.1855004843307031,
+      "test_rmse": 0.3222803735657344,
+      "test_r2": 0.14354328821856455,
+      "test_mae": 0.20037027651757144
+    },
+    {
+      "name": "DecisionTree (depth=10)",
+      "train_time_seconds": 6.641214457999013,
+      "train_rmse": 0.31006358475982915,
+      "train_r2": 0.19559290545107133,
+      "test_rmse": 0.314168310278633,
+      "test_r2": 0.18611610868381223,
+      "test_mae": 0.2378071472330321
+    },
+    {
+      "name": "Ridge (Structured Only)",
+      "train_time_seconds": 0.009295832998759579,
+      "train_rmse": 0.31956105425041975,
+      "train_r2": 0.14555904802316955,
+      "test_rmse": 0.32208779397444626,
+      "test_r2": 0.1445665388910401,
+      "test_mae": 0.24880589211736673
+    }
+  ]
+}
