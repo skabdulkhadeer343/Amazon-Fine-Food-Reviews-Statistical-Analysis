@@ -146,3 +146,24 @@ python3 scripts/prepare_data.py
 python3 scripts/analyze_prepared_data.py
 python3 scripts/audit_normalized_duplicates.py
 python3 scripts/eda_deep_dive.py
+
+```
+
+## 8. End-Term Project: Scalable Training & Sensitivity Coresets
+
+Building on the same product-grouped 80/20 split (`seed=42`, 239,569 eligible training reviews / 58,726 held-out confirmation reviews) and 20,004-feature sparse representation (4 structured features + 20,000 train-fitted TF-IDF features), the End-Term pipeline evaluates scalable training methods with `Ridge(alpha=20.0, tol=1e-6)`:
+
+- **Column Sampling & Sketching (`scripts/endterm/sampling_sketching.py`):** Evaluates **Column-Norm Importance Sampling** and **CountSketch Column Projection** against **Uniform Column Sampling** across `k ∈ {100, 250, 500, 1000, 2500, 5000, 10000}` (5 seeds per size, rows fixed), generating `plot1_test_rmse_vs_size.png`, `plot1_test_r2_vs_size.png`, and `plot2_time_vs_size.png`.
+- **Sensitivity Coresets (`scripts/endterm/coreset_sensitivity.py`):** Fits 5 rough uniform-2,000-row Ridge approximations per repetition, computes point sensitivities `s_i`, draws weighted coresets across `m ∈ {5000, 10000, 20000, 40000, 80000, 120000}` (5 repetitions, columns fixed), and compares training/test objective gaps and relative L2 parameter differences against weighted uniform sampling (`sensitivity_histogram.png`, `plot3_train_gap_vs_size.png`, `plot4_test_gap_vs_size.png`, `plot5_model_diff_vs_size.png`).
+
+### Reproducing End-Term Results
+
+```bash
+python3 scripts/endterm/prepare_endterm_data.py
+python3 scripts/endterm/baseline_models.py
+python3 scripts/endterm/sampling_sketching.py
+python3 scripts/endterm/coreset_sensitivity.py
+python3 scripts/endterm/generate_summary.py
+```
+
+All generated metrics and figures are stored under `reports/endterm/` (see `reports/endterm/slide_summary.md`).
